@@ -31,6 +31,7 @@ from cffdrs.constants import (
     WA,
 )
 from cffdrs.fwi import initial_spread_index
+from cffdrs.c6_calc import intermediate_surface_rate_of_spread_c6
 from cffdrs.r_helpers import safe_div
 from cffdrs.rate_of_spread import _curing_factor, _rate_of_spread
 
@@ -88,7 +89,12 @@ def _slope_adjustment(
     # ISI with 0 wind on level grounds
     isz = initial_spread_index(ffmc, 0)
     # Surface spread rate with 0 wind on level ground
-    rsz = _rate_of_spread(fuel_type_code, isz, no_bui, fmc, sfc, pc, pdf, cc, cbh, c7_cc)
+    if fuel_type_code == C6:
+        # C6 slope adjustment uses zero-wind surface spread without buildup or crown effects.
+        # Final crown spread is calculated later in _rate_of_spread_extended.
+        rsz = intermediate_surface_rate_of_spread_c6(isz)
+    else:
+        rsz = _rate_of_spread(fuel_type_code, isz, no_bui, fmc, sfc, pc, pdf, cc, cbh, c7_cc)
     # Eq. 40 (FCFDG 1992) - Surface spread rate with 0 wind upslope
     rsf = rsz * sf
 
