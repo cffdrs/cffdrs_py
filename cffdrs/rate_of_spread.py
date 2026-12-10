@@ -172,15 +172,15 @@ def _rate_of_spread_extended(
     csi = critical_surface_intensity(fmc, cbh)
     # Calculate Surface fire rate of spread (m/min)
     rso = surface_fire_rate_of_spread(csi, sfc)
-    # use ifelse for C6 because ROS depends on CFB (opposite of other fuels)
+    # C6 final ROS combines surface and crown spread using crown fraction burned.
     if fuel_type_code == C6:
         rsi = intermediate_surface_rate_of_spread_c6(isi)
     if fuel_type_code == C6:
         rsc = crown_rate_of_spread_c6(isi, fmc)
     else:
         rsc = float("nan")
-    # HACK: need ROS first for non-C6
-    # this is RSS for C6 and ROS otherwise
+    # For C6, rss is surface spread before adding crown spread below.
+    # For other fuels, rss is already the final ROS.
     if fuel_type_code == C6:
         rss = _surface_rate_of_spread_c6(rsi, bui)
     else:

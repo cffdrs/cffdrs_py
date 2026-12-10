@@ -120,6 +120,31 @@ def test_slope_calc(load_csv):
         )
 
 
+@pytest.mark.parametrize("cbh", [2, 7])
+def test_c6_slope_uses_surface_spread(cbh):
+    # Prometheus cases 78 and 79 differ only in crown base height.
+    # Crown spread affects final ROS, but must not affect the slope adjustment.
+    result = slope_adjustment(
+        "C6",
+        93,
+        120,
+        30,
+        math.radians(135),
+        5,
+        math.radians(90),
+        89.8384,
+        3.1753299280566925,
+        50,
+        35,
+        80,
+        cbh,
+        0,
+    )
+
+    assert result.wsv == pytest.approx(30.61, abs=0.01)
+    assert math.degrees(result.raz) == pytest.approx(133.88, abs=0.01)
+
+
 def test_slope_adjustment_equivalence(load_csv):
     """
     _slope_adjustment (int fuel_type_code, M1-M4 recursion unrolled) must match

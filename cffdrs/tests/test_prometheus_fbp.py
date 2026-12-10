@@ -98,15 +98,12 @@ OUTPUTS = {
             case,
             marks=pytest.mark.skip(
                 reason=(
-                    "D-2 case 13 needs investigation. Direction and shape below BUI 80 "
-                    "will be addressed in a follow-up PR."
-                    if case == 13
-                    else "C-6 case 79 needs investigation. "
-                    "The slope correction belongs in a follow-up PR."
+                    "D-2 case 13 needs investigation. Low-BUI direction and shape behavior "
+                    "will be addressed in a separate branch."
                 )
             ),
         )
-        if case in (13, 79)
+        if case == 13
         else case
         for case in INPUTS
     ],
